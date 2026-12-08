@@ -1,0 +1,5 @@
+# vídeo original pesado (o site usa as versões comprimidas)
+assets/video/bruto-*.mp4
+
+# material de venda: fica só no PC (roteiro, preços, fichas de clientes)
+kit-venda/

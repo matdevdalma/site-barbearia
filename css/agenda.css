@@ -1,0 +1,340 @@
+/* =========================================================
+   CENA 6 — AGENDA
+   ========================================================= */
+.agenda {
+  padding: clamp(6rem, 12vh, 9rem) var(--margem);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 50% 30%, rgba(var(--ouro-rgb), 0.14), transparent 70%),
+    radial-gradient(40% 40% at 0% 100%, rgba(140, 70, 20, 0.15), transparent 70%),
+    linear-gradient(180deg, #0f0b08, #0b0907);
+}
+.agenda__luz {
+  position: absolute;
+  top: 0; left: 0;
+  width: 44rem; height: 44rem;
+  margin: -22rem 0 0 -22rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--ouro-rgb), 0.16), transparent 65%);
+  pointer-events: none;
+  opacity: 0;
+}
+.agenda__cabeca {
+  position: relative;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  margin-bottom: clamp(2.5rem, 5vh, 3.5rem);
+}
+.agenda__sub { margin-top: 1rem; color: var(--cinza); }
+
+.agenda__cartao {
+  position: relative;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3.5vw, 2.8rem);
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(var(--ouro-rgb), 0.10), transparent 70%),
+    linear-gradient(160deg, rgba(36, 28, 20, 0.85), rgba(14, 11, 8, 0.92));
+  border: 1px solid rgba(var(--ouro-rgb), 0.22);
+  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* passos 1–5 */
+.agenda__passos {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(var(--ouro-rgb), 0.14);
+  counter-reset: passo;
+}
+.agenda__passos li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  color: rgba(243, 234, 219, 0.4);
+  transition: color 0.4s;
+  cursor: default;
+}
+.agenda__passos li span {
+  display: grid;
+  place-items: center;
+  width: 1.9rem; height: 1.9rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background 0.4s, color 0.4s, border-color 0.4s, transform 0.4s;
+}
+.agenda__passos li.feito { color: rgba(243, 234, 219, 0.75); cursor: pointer; }
+.agenda__passos li.feito span { background: rgba(var(--ouro-rgb), 0.18); border-color: var(--ouro); color: var(--ouro); }
+.agenda__passos li.ativo { color: var(--creme); }
+.agenda__passos li.ativo span {
+  background: var(--ouro);
+  border-color: var(--ouro);
+  color: var(--carvao);
+  transform: scale(1.12);
+  box-shadow: 0 0 20px rgba(var(--ouro-rgb), 0.5);
+}
+
+.agenda__palco { min-height: 20rem; position: relative; }
+.agenda__pergunta {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.4rem;
+}
+
+/* ---------- opções (botões de escolha) ---------- */
+.opcoes { display: grid; gap: 0.8rem; }
+.opcoes--servicos { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.opcoes--barbeiros { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.opcoes--dias {
+  grid-auto-flow: column;
+  grid-auto-columns: 5.2rem;
+  overflow-x: auto;
+  padding-bottom: 0.6rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--ouro-rgb), 0.4) transparent;
+}
+
+.opcao {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 1rem;
+  text-align: left;
+  border: 1px solid rgba(243, 234, 219, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+/* brilho seguindo o mouse (posição vem do agenda.js) */
+.opcao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(9rem circle at var(--mx, 50%) var(--my, 50%), rgba(var(--ouro-rgb), 0.22), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.opcao:hover:not(:disabled) { border-color: rgba(var(--ouro-rgb), 0.5); transform: translateY(-2px); }
+.opcao:hover::before { opacity: 1; }
+.opcao.escolhida {
+  border-color: var(--ouro);
+  background: linear-gradient(160deg, rgba(var(--ouro-rgb), 0.22), rgba(var(--ouro-rgb), 0.06));
+  box-shadow: 0 0 0 1px var(--ouro), 0 12px 30px -12px rgba(var(--ouro-rgb), 0.6);
+}
+.opcao:disabled { opacity: 0.3; cursor: not-allowed; }
+.opcao__titulo { font-weight: 700; font-size: 1rem; }
+.opcao__detalhe { font-size: 0.8rem; color: var(--cinza); }
+.opcao__preco {
+  margin-top: 0.3rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  color: var(--ouro-claro);
+}
+
+.opcao--pessoa { justify-items: center; text-align: center; padding: 1.3rem 1rem; }
+.opcao__avatar {
+  width: 4.2rem; height: 4.2rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(var(--ouro-rgb), 0.5);
+  background: radial-gradient(circle, #2c2117, #0f0c09);
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--ouro);
+}
+.opcao__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.opcao--dia {
+  justify-items: center;
+  text-align: center;
+  padding: 0.9rem 0.4rem;
+  scroll-snap-align: start;
+}
+.opcao__semana, .opcao__mes {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+.opcao__numero {
+  font-family: var(--fonte-titulo);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.opcao--dia.escolhida .opcao__semana,
+.opcao--dia.escolhida .opcao__mes { color: var(--ouro-claro); }
+
+.horas__grupo + .horas__grupo { margin-top: 1.2rem; }
+.horas__periodo {
+  margin-bottom: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+.horas__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr));
+  gap: 0.6rem;
+}
+.opcao--hora {
+  justify-items: center;
+  padding: 0.75rem 0.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.horas__vazio { color: var(--cinza); }
+
+/* ---------- confirmação ---------- */
+.agenda__form { display: grid; gap: 1.1rem; }
+.resumo {
+  display: grid;
+  border: 1px solid rgba(var(--ouro-rgb), 0.18);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.resumo__linha {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.95rem;
+}
+.resumo__linha + .resumo__linha { border-top: 1px solid rgba(var(--ouro-rgb), 0.1); }
+.resumo__linha span { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cinza); }
+.resumo__linha strong::first-letter { text-transform: uppercase; }
+.resumo__trocar {
+  font-size: 0.75rem;
+  color: var(--ouro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.resumo__linha--total { background: rgba(var(--ouro-rgb), 0.08); }
+.resumo__linha--total strong { font-family: var(--fonte-titulo); font-size: 1.4rem; color: var(--ouro-claro); }
+
+/* campo com rótulo que "flutua" */
+.campo { position: relative; }
+.campo input {
+  width: 100%;
+  padding: 1.35rem 1.1rem 0.6rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(243, 234, 219, 0.16);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--creme);
+  font: inherit;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.campo input:focus {
+  outline: none;
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 4px rgba(var(--ouro-rgb), 0.15);
+}
+.campo label {
+  position: absolute;
+  left: 1.1rem; top: 1rem;
+  color: var(--cinza);
+  pointer-events: none;
+  transition: transform 0.25s, font-size 0.25s, color 0.25s;
+  transform-origin: left top;
+}
+/* :placeholder-shown com placeholder=" " = "campo vazio" */
+.campo input:focus + label,
+.campo input:not(:placeholder-shown) + label {
+  transform: translateY(-0.65rem);
+  font-size: 0.72rem;
+  color: var(--ouro);
+}
+.campo__erro { display: block; min-height: 1rem; margin-top: 0.3rem; font-size: 0.8rem; color: #e08b7f; }
+
+.botao--largo { width: 100%; justify-content: center; padding-block: 1.2rem; font-size: 1rem; }
+.botao__zap { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+.agenda__nota { text-align: center; font-size: 0.8rem; color: var(--cinza); }
+
+.agenda__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.5rem;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(var(--ouro-rgb), 0.12);
+}
+.agenda__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--cinza);
+  transition: color 0.3s;
+}
+.agenda__voltar:hover { color: var(--ouro); }
+.agenda__voltar svg { width: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.agenda__total { margin-left: auto; font-size: 0.9rem; color: var(--cinza); }
+.agenda__total strong { color: var(--ouro-claro); font-family: var(--fonte-titulo); font-size: 1.2rem; }
+
+/* sucesso */
+.agenda__sucesso {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+.agenda__sucesso svg {
+  width: 5rem;
+  fill: none;
+  stroke: var(--ouro);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 14px rgba(var(--ouro-rgb), 0.5));
+}
+.agenda__sucesso h3 { font-family: var(--fonte-titulo); font-size: 2rem; }
+.agenda__sucesso p { max-width: 26rem; color: var(--cinza); }
+/* modo vitrine: a mensagem que iria para o WhatsApp */
+.agenda__previa {
+  width: min(100%, 28rem);
+  padding: 1rem 1.2rem;
+  border-radius: 0.4rem 1rem 1rem 1rem;   /* formato de balão de conversa */
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.25);
+  font-family: var(--fonte-corpo);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: left;
+  white-space: pre-wrap;                   /* respeita as quebras de linha da mensagem */
+  color: var(--creme);
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 768px) {
+  .agenda__passos li { font-size: 0; gap: 0; }      /* só os números */
+  .agenda__passos li span { font-size: 0.75rem; }
+  .agenda__passos { justify-content: space-around; }
+  .opcoes--servicos { grid-template-columns: 1fr 1fr; }
+  .opcoes--barbeiros { grid-template-columns: 1fr 1fr; }
+  .opcao { padding: 0.9rem; }
+  .resumo__linha { grid-template-columns: 1fr auto; gap: 0.2rem 1rem; }
+  .resumo__linha span { grid-column: 1 / -1; }
+}
