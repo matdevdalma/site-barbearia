@@ -51,6 +51,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   body:not(.sem-movimento) { cursor: none; }
   body:not(.sem-movimento) a,
   body:not(.sem-movimento) button { cursor: none; }
+  /* a prévia do WhatsApp fica numa camada acima do nosso cursor: lá vale o do sistema */
+  body:not(.sem-movimento) .previa-zap,
+  .previa-zap::backdrop { cursor: auto; }
+  body:not(.sem-movimento) .previa-zap button { cursor: pointer; }
 }
 
 
@@ -123,6 +127,41 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .botao--vazado:hover { border-color: var(--ouro); color: var(--ouro-claro); }
 .botao--pequeno { padding: 0.7rem 1.3rem; font-size: 0.85rem; }
+.botao__zap { position: relative; width: 1.3rem; height: 1.3rem; flex: none; fill: currentColor; }
+
+
+/* =========================================================
+   PRÉVIA DO WHATSAPP (modo vitrine: config sem número)
+   ========================================================= */
+.previa-zap {
+  margin: auto;                               /* o reset zera a margem que centraliza o dialog */
+  width: min(92vw, 30rem);
+  padding: 1.8rem;
+  border: 1px solid rgba(var(--ouro-rgb), 0.35);
+  border-radius: 1.2rem;
+  color: var(--creme);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(var(--ouro-rgb), 0.16), transparent 60%),
+    linear-gradient(160deg, var(--carvao-2), var(--carvao));
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+}
+.previa-zap[open] { animation: previa-entra 0.45s cubic-bezier(.3, 1.4, .5, 1); }
+.previa-zap::backdrop { background: rgba(5, 4, 3, 0.7); backdrop-filter: blur(4px); }
+@keyframes previa-entra { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+.previa-zap h2 { margin: 0 0 0.5rem; font-family: var(--fonte-titulo); font-size: 1.6rem; color: var(--ouro-claro); }
+.previa-zap p { margin: 0 0 1rem; color: var(--cinza); font-size: 0.9rem; line-height: 1.5; }
+.previa-zap__msg {
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.4rem 1rem 1rem 1rem;      /* formato de balão de conversa */
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.25);
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+@media (prefers-reduced-motion: reduce) { .previa-zap[open] { animation: none; } }
 
 
 /* =========================================================

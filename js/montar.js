@@ -6,7 +6,6 @@
 
 const CFG = window.BARBEARIA || {};
 const servicos = CFG.servicos || [];
-const barbeiros = CFG.barbeiros || [];
 const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];   // índice = Date.getDay()
 
 // ---------------------------------------------------------
@@ -110,8 +109,8 @@ preencher("servicos", servicos.map((s, i) => `
         <span class="servico__tempo">${ICONES.relogio}${Number(s.duracao)} min</span>
         <strong class="servico__preco">${formatarPreco(s.preco)}</strong>
       </div>
-      <button type="button" class="servico__agendar" data-agendar-servico="${i}" data-cursor="Agendar">
-        Agendar este ${ICONES.seta}
+      <button type="button" class="servico__pedir" data-pedir-servico="${i}" data-cursor="Pedir">
+        <svg aria-hidden="true"><use href="#i-zap"/></svg> Pedir pelo WhatsApp
       </button>
     </div>
   </article>`).join(""));
@@ -139,12 +138,48 @@ preencher("horarios", Object.keys(NOMES_SEMANA).map((d) => {
 const links = {
   mapa: CFG.endereco && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CFG.endereco)}`,
   instagram: CFG.instagram && `https://instagram.com/${encodeURIComponent(CFG.instagram)}`,
-  whatsapp: linkWhatsApp(`Olá, ${CFG.nome || ""}! Vim pelo site.`),
 };
 document.querySelectorAll("[data-link]").forEach((a) => {
   const url = links[a.dataset.link];
   if (url) a.href = url;
   else a.remove();
+});
+
+// ---------------------------------------------------------
+// 7. Pedir pelo WhatsApp
+// ---------------------------------------------------------
+// O site NÃO agenda: ele leva o cliente ao WhatsApp com o pedido
+// escrito, e o barbeiro responde com o horário livre.
+// [data-pedir] = pedido geral · [data-pedir-servico="2"] = serviço 2
+function mensagemPedido(servico) {
+  const ola = `Olá, ${CFG.nome || ""}! Vi no site e quero marcar`;
+  return servico
+    ? `${ola}: ${servico.nome} (${formatarPreco(servico.preco)}). Quais horários vocês têm?`
+    : `${ola} um horário. Quais horários vocês têm?`;
+}
+
+function pedirNoWhatsApp(mensagem) {
+  const url = linkWhatsApp(mensagem);
+  if (url) {
+    window.open(url, "_blank", "noopener");
+    return;
+  }
+  // Modo vitrine (sem número no config): mostra a mensagem numa janelinha
+  const janela = document.querySelector(".previa-zap");
+  janela.querySelector(".previa-zap__msg").textContent = mensagem;   // textContent: nada vira HTML
+  janela.showModal();
+}
+
+document.addEventListener("click", (e) => {
+  const botao = e.target.closest("[data-pedir], [data-pedir-servico]");
+  if (!botao) return;
+  const i = botao.dataset.pedirServico;
+  pedirNoWhatsApp(mensagemPedido(i === undefined ? null : servicos[Number(i)]));
+});
+
+// clicar fora da janelinha (no fundo escuro) também fecha
+document.querySelector(".previa-zap")?.addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) e.currentTarget.close();
 });
 
 // aviso de demonstração no rodapé (só na vitrine)

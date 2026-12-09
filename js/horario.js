@@ -1,6 +1,6 @@
 // =========================================================
 // HORÁRIO — aberto agora? (selos do topo e do "Onde fica") e
-// expediente de cada dia (usado pela agenda). DIAS vem do montar.js.
+// expediente de cada dia (usado pelo selo aberto/fechado). DIAS vem do montar.js.
 // =========================================================
 const NOMES_DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 

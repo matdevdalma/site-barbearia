@@ -1,5 +1,5 @@
 // =========================================================
-// CENAS 2 e 4 + RODAPÉ (o topo está no main.js, a agenda no agenda.js)
+// CENAS 2 e 3 + RODAPÉ (o topo está no main.js)
 // =========================================================
 // Cada cena fica dentro de { chaves }: as variáveis de uma não
 // "vazam" para a outra (escopo de bloco do const/let).
@@ -94,7 +94,7 @@ if (!reduzirMovimento) {
 
 
 // =========================================================
-// CENA 4 — ONDE FICA (o mapa só carrega quando chega perto)
+// CENA 3 — ONDE FICA (o mapa só carrega quando chega perto)
 // =========================================================
 {
   const mapa = document.querySelector(".local__mapa");
@@ -155,16 +155,10 @@ if (!reduzirMovimento) {
     });
   }
 
-  // aparece depois do topo e some com a agenda na tela (ela já tem botão)
+  // aparece depois que o topo (que já tem o botão "Pedir horário") sai da tela
   const zap = document.querySelector(".zap-flutuante");
-  const agenda = document.querySelector(".agenda");
   if (zap) {
-    const atualizar = () => {
-      const tela = window.innerHeight;
-      const caixa = agenda.getBoundingClientRect();
-      const naAgenda = caixa.top < tela * 0.6 && caixa.bottom > tela * 0.4;
-      zap.classList.toggle("visivel", window.scrollY > tela * 0.8 && !naAgenda);
-    };
+    const atualizar = () => zap.classList.toggle("visivel", window.scrollY > window.innerHeight * 0.8);
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: atualizar });
     atualizar();
   }

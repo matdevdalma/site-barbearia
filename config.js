@@ -19,7 +19,7 @@ window.BARBEARIA = {
   corDestaque: "#D4A24C",
 
   // só números: 55 + DDD + número.
-  // Vazio = modo vitrine: a agenda MOSTRA a mensagem em vez de abrir o WhatsApp
+  // Vazio = modo vitrine: os botões MOSTRAM a mensagem em vez de abrir o WhatsApp
   // (é assim na demo pública, para ninguém mandar mensagem a um número real).
   whatsapp: "",
 
@@ -42,7 +42,7 @@ window.BARBEARIA = {
     sab: ["08:00", "18:00"],
   },
 
-  // duracao em minutos (a agenda usa para montar os horários)
+  // duracao em minutos (aparece no card do serviço)
   servicos: [
     { nome: "Corte", preco: 60, duracao: 45, descricao: "Tesoura ou máquina, lavagem e finalização com pomada.", foto: "assets/img/servico-corte.jpg" },
     { nome: "Barba", preco: 45, duracao: 30, descricao: "Toalha quente, navalha e óleo. O ritual completo.", foto: "assets/img/servico-barba.jpg" },
@@ -51,19 +51,6 @@ window.BARBEARIA = {
     { nome: "Sobrancelha", preco: 20, duracao: 15, descricao: "Na navalha ou na pinça, alinhamento discreto.", foto: "" },
     { nome: "Luzes / Platinado", preco: 150, duracao: 120, descricao: "Descoloração com tratamento para não detonar o fio.", foto: "" },
   ],
-
-  // aparecem na agenda ("Com quem?"). Lista vazia [] = a etapa é pulada.
-  barbeiros: [
-    { nome: "Rafael", especialidade: "Degradê e navalhado", foto: "assets/img/barbeiro-1.jpg" },
-    { nome: "Diego", especialidade: "Barba e visagismo", foto: "assets/img/barbeiro-2.jpg" },
-    { nome: "Lucas", especialidade: "Tesoura e clássicos", foto: "assets/img/barbeiro-3.jpg" },
-  ],
-
-  agenda: {
-    intervalo: 30,        // minutos entre um horário e outro
-    diasAFrente: 14,      // quantos dias aparecem para escolher
-    antecedencia: 60,     // minutos mínimos de antecedência para hoje
-  },
 
   // crédito no rodapé: a SUA marca. nome vazio = some.
   desenvolvedor: { nome: "Matheus Dalmacio", link: "https://matdevdalma.github.io/site-portfolio/" },

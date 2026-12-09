@@ -28,7 +28,7 @@
   .so-celular { display: inline; }
 }
 
-.servicos, .agenda, .local {
+.servicos, .local {
   position: relative;
 }
 
@@ -197,7 +197,7 @@
   font-size: 1.5rem;
   color: var(--ouro-claro);
 }
-.servico__agendar {
+.servico__pedir {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -208,12 +208,12 @@
   text-transform: uppercase;
   color: var(--ouro);
 }
-.servico__agendar svg {
-  width: 1rem;
-  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-  transition: transform 0.4s;
+.servico__pedir svg {
+  width: 1.1rem; height: 1.1rem;
+  fill: currentColor;
+  transition: transform 0.4s cubic-bezier(.3, 1.6, .5, 1);
 }
-.servico__agendar:hover svg { transform: translateX(5px); }
+.servico__pedir:hover svg { transform: scale(1.25) rotate(-12deg); }
 
 .servicos__barra {
   position: absolute;

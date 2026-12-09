@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Barbearia</title>
-  <meta name="description" content="Barbearia clássica: corte, barba e toalha quente. Agende online.">
+  <meta name="description" content="Barbearia clássica: corte, barba e toalha quente. Veja os preços e peça seu horário pelo WhatsApp.">
   <meta name="theme-color" content="#0b0907">
 
   <!-- pré-visualização do link (WhatsApp, Instagram, Facebook...).
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Navalha Dourada — Barbearia clássica">
-  <meta property="og:description" content="Corte, barba e toalha quente. Veja os serviços e agende seu horário pelo WhatsApp em 20 segundos.">
+  <meta property="og:description" content="Corte, barba e toalha quente. Veja os serviços e os preços e peça seu horário pelo WhatsApp.">
   <meta property="og:url" content="https://matdevdalma.github.io/site-barbearia/">
   <meta property="og:image" content="https://matdevdalma.github.io/site-barbearia/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,6 @@
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/cenas.css">
-  <link rel="stylesheet" href="css/agenda.css">
 
   <!-- dados do cliente: carrega primeiro, todo o resto depende dele -->
   <script src="config.js"></script>
@@ -79,9 +78,9 @@
       <a href="#local">Onde fica</a>
     </nav>
 
-    <a href="#agenda" class="botao botao--ouro botao--pequeno magnetico" data-cursor="Bora">
-      <span class="botao__texto">Agendar</span>
-    </a>
+    <button type="button" data-pedir class="botao botao--ouro botao--pequeno magnetico" data-cursor="Bora">
+      <span class="botao__texto">Pedir horário</span>
+    </button>
 
     <button class="menu__hamburguer" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span>
@@ -119,10 +118,10 @@
         <p class="hero__sub" data-cfg="subtitulo">Tesoura, navalha e toalha quente.</p>
 
         <div class="hero__botoes">
-          <a href="#agenda" class="botao botao--ouro magnetico" data-cursor="Agendar">
-            <span class="botao__texto">Agendar horário</span>
-            <svg class="botao__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <button type="button" data-pedir class="botao botao--ouro magnetico" data-cursor="Pedir">
+            <svg class="botao__zap" aria-hidden="true"><use href="#i-zap"/></svg>
+            <span class="botao__texto">Pedir horário</span>
+          </button>
           <a href="#servicos" class="botao botao--vazado magnetico" data-cursor="Ver">
             <span class="botao__texto">Ver serviços</span>
           </a>
@@ -168,75 +167,7 @@
     </section>
 
 
-    <!-- ============ CENA 3 — AGENDA ============ -->
-    <section class="agenda" id="agenda" aria-labelledby="agenda-titulo">
-      <div class="agenda__luz" aria-hidden="true"></div>
-      <div class="agenda__cabeca">
-        <p class="rotulo"><span class="rotulo__traco"></span>Agenda</p>
-        <h2 class="titulo-secao" id="agenda-titulo">Seu horário em <em>20 segundos</em></h2>
-        <p class="agenda__sub">Escolha tudo aqui. A confirmação chega pelo WhatsApp.</p>
-      </div>
-
-      <div class="agenda__cartao">
-        <!-- passos 1 a 5 -->
-        <ol class="agenda__passos" aria-label="Etapas">
-          <li class="ativo"><span>1</span>Serviço</li>
-          <li><span>2</span>Barbeiro</li>
-          <li><span>3</span>Dia</li>
-          <li><span>4</span>Horário</li>
-          <li><span>5</span>Confirmar</li>
-        </ol>
-
-        <div class="agenda__palco" aria-live="polite">
-          <div class="agenda__etapa" data-etapa="0">
-            <h3 class="agenda__pergunta">O que vamos fazer hoje?</h3>
-            <div class="opcoes opcoes--servicos" data-opcoes="servico"></div>
-          </div>
-          <div class="agenda__etapa" data-etapa="1" hidden>
-            <h3 class="agenda__pergunta">Com quem?</h3>
-            <div class="opcoes opcoes--barbeiros" data-opcoes="barbeiro"></div>
-          </div>
-          <div class="agenda__etapa" data-etapa="2" hidden>
-            <h3 class="agenda__pergunta">Qual dia?</h3>
-            <div class="opcoes opcoes--dias" data-opcoes="dia"></div>
-          </div>
-          <div class="agenda__etapa" data-etapa="3" hidden>
-            <h3 class="agenda__pergunta">Que horas?</h3>
-            <div class="opcoes opcoes--horas" data-opcoes="hora"></div>
-          </div>
-          <div class="agenda__etapa" data-etapa="4" hidden>
-            <h3 class="agenda__pergunta">Quase lá</h3>
-            <form class="agenda__form" novalidate>
-              <div class="resumo" data-resumo></div>
-              <div class="campo">
-                <input id="ag-nome" name="nome" type="text" autocomplete="name" placeholder=" " maxlength="60" required>
-                <label for="ag-nome">Seu nome</label>
-                <small class="campo__erro" aria-live="polite"></small>
-              </div>
-              <div class="campo">
-                <input id="ag-obs" name="obs" type="text" placeholder=" " maxlength="120">
-                <label for="ag-obs">Observação (opcional)</label>
-              </div>
-              <button type="submit" class="botao botao--ouro botao--largo magnetico" data-cursor="Enviar">
-                <svg class="botao__zap" aria-hidden="true"><use href="#i-zap"/></svg>
-                <span class="botao__texto">Confirmar pelo WhatsApp</span>
-              </button>
-              <p class="agenda__nota">O horário fica reservado quando a barbearia responder sua mensagem.</p>
-            </form>
-          </div>
-        </div>
-
-        <div class="agenda__rodape">
-          <button type="button" class="agenda__voltar" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Voltar
-          </button>
-          <p class="agenda__total" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============ CENA 4 — ONDE FICA ============ -->
+    <!-- ============ CENA 3 — ONDE FICA ============ -->
     <section class="local" id="local" aria-labelledby="local-titulo">
       <div class="local__fundo" aria-hidden="true"><img src="assets/img/local.jpg" alt="" loading="lazy" data-cfg-src="fotoLocal"></div>
       <div class="local__grade">
@@ -249,7 +180,11 @@
           </div>
           <ul class="local__horarios" data-lista="horarios"></ul>
           <div class="local__botoes">
-            <a class="botao botao--ouro magnetico" data-link="mapa" target="_blank" rel="noopener" data-cursor="Ir">
+            <button type="button" data-pedir class="botao botao--ouro magnetico" data-cursor="Oi!">
+              <svg class="botao__zap" aria-hidden="true"><use href="#i-zap"/></svg>
+              <span class="botao__texto">Chamar no WhatsApp</span>
+            </button>
+            <a class="botao botao--vazado magnetico" data-link="mapa" target="_blank" rel="noopener" data-cursor="Ir">
               <span class="botao__texto">Como chegar</span>
             </a>
             <a class="botao botao--vazado magnetico" data-link="instagram" target="_blank" rel="noopener" data-cursor="Seguir">
@@ -273,7 +208,7 @@
       <p>© <span data-ano></span> <span data-cfg="nome">Barbearia</span>. Todos os direitos reservados.</p>
       <nav class="rodape__links" aria-label="Rodapé">
         <a href="#servicos">Serviços</a>
-        <a href="#agenda">Agendar</a>
+        <a href="#local">Onde fica</a>
         <a href="#topo">Voltar ao topo ↑</a>
       </nav>
       <p class="rodape__credito" data-credito></p>
@@ -281,9 +216,20 @@
   </footer>
 
   <!-- WhatsApp flutuante (aparece depois do hero) -->
-  <a class="zap-flutuante" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-cursor="Oi!">
+  <button type="button" class="zap-flutuante" data-pedir aria-label="Pedir horário pelo WhatsApp" data-cursor="Oi!">
     <svg aria-hidden="true"><use href="#i-zap"/></svg>
-  </a>
+  </button>
+
+  <!-- Modo vitrine (config sem número): os botões mostram aqui a mensagem
+       que iria para o WhatsApp, em vez de abrir uma conversa de verdade -->
+  <dialog class="previa-zap" aria-labelledby="previa-zap-titulo">
+    <h2 id="previa-zap-titulo">Mensagem pronta</h2>
+    <p>Demonstração: no site de uma barbearia de verdade, este botão abre o WhatsApp dela com a mensagem abaixo já escrita.</p>
+    <pre class="previa-zap__msg"></pre>
+    <form method="dialog">
+      <button class="botao botao--ouro botao--pequeno"><span class="botao__texto">Entendi</span></button>
+    </form>
+  </dialog>
 
   <!-- bibliotecas (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -296,6 +242,5 @@
   <script src="js/utilidades.js"></script>
   <script src="js/main.js"></script>
   <script src="js/cenas.js"></script>
-  <script src="js/agenda.js"></script>
 </body>
 </html>
